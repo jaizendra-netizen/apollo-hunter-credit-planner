@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>apollo-hunter-credit-planner | OneGTMLab</title>
+<meta name="description" content="Go CLI: credits and cheapest plan for Apollo and Hunter lookups (emails found, verified, phones), from the published rules on the OneGTMLab comparison page.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">apollo-hunter-credit-planner</h1>
+<p dir="auto">A small Go command-line tool for the question behind the comparison<br>
+<a href="https://www.onegtmlab.dev/tool-directory/compare/apollo-vs-hunter">Apollo vs Hunter: Pricing, Credits, API and MCP Compared</a>:<br>
+given a month of lookups, how many credits is that on each tool, and which published plan covers it at the lowest price?</p>
+<p dir="auto">It uses only what that page states. The page reads "Verified 25 Oct 2026"; this tool's numbers were written from a read of the page on<br>
+<strong>28 Nov 2026</strong>. Vendors change prices and limits, so check Apollo's and Hunter's own pricing pages before you buy anything.</p>
+<h2 dir="auto">What it does</h2>
+<p dir="auto">From the page:</p>
+<ul dir="auto">
+<li>Apollo: 1 credit per matched person on enrichment (0 if nothing credit-consuming is found), 8 credits per mobile phone returned. Credits are<br>
+per seat: Free 75 a month (900 a year on annual), Basic 2,500 a month (30,000 a year), Professional 4,000 a month (48,000 a year),<br>
+Organization 72,000 a year with a 3-seat minimum and annual billing only. Seat prices per month: Basic $65 monthly or $49 annual,<br>
+Professional $99 or $79, Organization $119 annual. Credits do not roll over.</li>
+<li>Hunter: 1 credit per email found, 0.5 credit per verified email (unknown results are free), Bulk Domain Search 1 credit per up to 10 emails.<br>
+One credit pool per account, not per seat: Free 50, Starter 2,000 ($49 monthly or $34 annual), Growth 10,000 ($149 or $104),<br>
+Scale 25,000 ($299 or $209) a month. No dedicated phone finder.</li>
+</ul>
+<p dir="auto">Two things the tool does that the page does not state, so you can discount them: it spreads Apollo's yearly credits evenly over 12 months, and it<br>
+treats Apollo Free as a single seat. Above Hunter's Scale pool it prints "price not stated" (Enterprise is a custom quote, and the prepaid<br>
+Data Platform is priced by a volume slider the page does not reproduce). Apollo lists no separate verification price, so verification is only<br>
+priced on Hunter.</p>
+<h2 dir="auto">Use</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">go run ./cmd/apollo-hunter-credit-planner --matched 3000 --phones 100 --found 3000 --verified 3000 --unknown 400 --billing annual
+go run ./cmd/apollo-hunter-credit-planner --matched 800 --found 800 --verified 800 --billing monthly --json</pre></div>
+<p dir="auto">Flags: <code class="notranslate">--matched</code>, <code class="notranslate">--phones</code> (Apollo), <code class="notranslate">--found</code>, <code class="notranslate">--verified</code>, <code class="notranslate">--unknown</code>, <code class="notranslate">--bulk-domain</code> (Hunter), <code class="notranslate">--billing monthly|annual</code>,<br>
+<code class="notranslate">--max-seats</code>, <code class="notranslate">--json</code>.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">go <span class="pl-c1">test</span> ./...
+sh examples/run.sh</pre></div>
+<p dir="auto">The tests check each rule above (180 credits for 100 matched people plus 10 phones, 150 for 100 found plus 100 verified with unknowns free,<br>
+25 bulk-domain emails costing 3 credits, Organization needing 3 seats and annual billing, the smallest Hunter pool that fits, the<br>
+"price not stated" case). All counts in <code class="notranslate">examples/</code> are made up. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/apollo-hunter-credit-planner">github.com/jaizendra-netizen/apollo-hunter-credit-planner</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "apollo-hunter-credit-planner",
+  "description": "Go CLI: credits and cheapest plan for Apollo and Hunter lookups (emails found, verified, phones), from the published rules on the OneGTMLab comparison page.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
